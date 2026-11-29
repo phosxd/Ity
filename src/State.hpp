@@ -100,12 +100,10 @@ struct ItyScope {
 	}
 
 
-	// Get the Variant at `path`.
-	// Path should use ":" to separate parts. Each part leads to the next Variant.
-	Variant* resolve_path(const std::string& path, Variant* default_value=nullptr) {
-		const std::vector<std::string> split_path = split_str(path, ':');
+	// Get the Variant at `ref`.
+	Variant* resolve_path(const REF_t& ref, Variant* default_value=nullptr) {
 		Variant* result = nullptr;
-		for (const std::string& part : split_path) {
+		for (const std::string& part : ref.parts) {
 			if (not result) result = get_data_globally(part);
 			// Resolve array index...
 			else if (result->t == VT_ARR) {

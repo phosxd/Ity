@@ -191,7 +191,7 @@ static Variant LIB_BI_tm_ref_type(ItyState& state, const ARR_t& args) {
 	const Variant* var = state.reg.method_parent;
 	// Return type.
 	if (var->t == VT_PTR) return Variant{VT_UINT8, (uint8_t)AnyCastC(Variant*,var->d)->t};
-	const Variant* var2 = state.scope.get_data_globally(AnyCast(STR_t,var->d));
+	const Variant* var2 = state.scope.resolve_path(AnyCast(REF_t,var->d));
 	if (not var2) return Variant{VT_UINT8, (uint8_t)VT_NONE};
 	return Variant{VT_UINT8, (uint8_t)var2->t};
 }

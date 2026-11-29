@@ -25,7 +25,3 @@ Libraries enable you to actually do more complex things with relative ease, here
 
 Script-based modules (not built-into the interpreter binary):
 - [ANSI](Lib/ANSI)
-- [StrUtil](Lib/StrUtil.md)
-- [ArrUtil](Lib/ArrUtil.md)
-- [RangeIter](Lib/RangeIter.md)
-- [VarMap](Lib/VarMap.md)

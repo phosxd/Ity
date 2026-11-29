@@ -109,7 +109,7 @@ inline void LN_COL_COUNTER(const char& ch, uint32_t& ln, uint32_t& col) {
 }
 
 
-#define resovlve_potential_ref(state, var) ((var->t == VT_REF) ? state.scope.resolve_path(AnyCastV(STR_t,var->d), &none_var) : ((var->t == VT_PTR) ? AnyCastV(Variant*,var->d) : var))
+#define resovlve_potential_ref(state, var) ((var->t == VT_REF) ? state.scope.resolve_path(AnyCastV(REF_t,var->d), &none_var) : ((var->t == VT_PTR) ? AnyCastV(Variant*,var->d) : var))
 
 
 

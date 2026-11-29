@@ -90,6 +90,10 @@ struct TREF_t {
 	var_key_t key = 0;
 };
 
+struct REF_t {
+	std::vector<std::string> parts;
+};
+
 // using VariantData = std::any;
 using VariantData = std::variant<
 	Variant*,
@@ -110,6 +114,7 @@ using VariantData = std::variant<
 	Ity::ARR_t,
 	Ity::MAP_t,
 	FUNC_t,
+	REF_t,
 
 	// Internal types.
 	TREF_t,
@@ -270,7 +275,7 @@ struct Variant {
 
 			case VT_NONE:  return "none";
 			case VT_PTR:   return "PTR";
-			case VT_REF:   return "REF:" + AnyCast(STR_t,d);
+			case VT_REF:   return "REF";
 			case VT_BOOL:  return (AnyCast(bool,d) ? "true":"false");
 
 			case VT_INT64:

@@ -199,7 +199,6 @@ VariantData get_literal_from_str(const VariantType& type, const std::string& str
 				.key = string_hasher(str_val),
 			};
 		}
-		case VT_REF:
 		case VT_STR:  return str_val;
 		case VT_BOOL: return str_val == "true";
 		// TODO: replace number parsing functions with custom solution that DOESNT CRASH WHEN IT GOES OUT OF RANGE. Ahem.
