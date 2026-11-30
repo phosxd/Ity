@@ -12,6 +12,7 @@ ORANGE=$'\x1B[33m'
 GPP='g++'
 MAC_GPP_PATH="/opt/local/bin/g++-mp-14" # If you installed GCC (g++) through Homebrew, you will need to change this to the proper location.
 BIN_SIZE_LIMIT=140000
+# We build using the C++ 26 standard. Anything 20 & above works too, so if you prefer to building with another standard you are free to do so. However, floating point numbers will work slightly differently, failing some tests.
 COMMON_BUILD_ARGS='-std=c++26 -Wall -Wconversion -flto=4 -fno-exceptions -fno-rtti -fno-unwind-tables -fgcse-las -fno-plt -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--as-needed'
 
 DO_TEST=0

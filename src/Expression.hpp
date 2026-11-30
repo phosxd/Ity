@@ -67,9 +67,7 @@ Variant call_function(ItyState& state, const FUNC_t& func, const ARR_t& input_ar
 		// Create alt scope for function execution.
 		ItyScope old_scope = std::move(func_state->scope);
 		std::vector<InstToken*> old_scoped_tokens = std::move(func_state->scoped_tokens);
-		func_state->scope = create_new_scope(
-			func_state->scope_current_id,
-			{},
+		func_state->create_new_scope({},
 			old_scope.get_scope_at_id(func.definition_state_id) // Use function definition scope as the parent.
 		);
 		func_state->scope.set_data("__S",  Variant{VT_PTR, state.reg.method_parent, VM_const}, HASHED_NAMES.__S); // Set method parent variable.
@@ -109,7 +107,7 @@ inline void LN_COL_COUNTER(const char& ch, uint32_t& ln, uint32_t& col) {
 }
 
 
-#define resovlve_potential_ref(state, var) ((var->t == VT_REF) ? state.scope.resolve_path(AnyCastV(REF_t,var->d), &none_var) : ((var->t == VT_PTR) ? AnyCastV(Variant*,var->d) : var))
+#define resovlve_potential_ref(state, var) ((var->t == VT_REF) ? state.resolve_ref(AnyCastV(REF_t,var->d), &none_var) : ((var->t == VT_PTR) ? AnyCastV(Variant*,var->d) : var))
 
 
 

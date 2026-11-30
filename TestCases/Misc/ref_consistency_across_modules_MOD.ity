@@ -1,0 +1,13 @@
+#EXPECT
+#END
+
+
+func . test; arg REF ref;
+	print:(~ref);
+/;
+
+
+const __module__ = {
+	'__name', 'M',
+	'test', test,
+};

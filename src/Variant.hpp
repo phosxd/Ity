@@ -430,7 +430,7 @@ struct Variant {
 // Get sane default value for any real Variant type.
 const VariantData get_default_data(const Ity::VariantType t) {using namespace Ity;
 	switch (t) {
-		case VT_REF:    {return (STR_t)"noneref";}
+		case VT_REF:    {return REF_t{.parts = {"noneref"}};}
 		case VT_BOOL:   {return false;}
 
 		case VT_INT64:    {return (int64_t)0;}

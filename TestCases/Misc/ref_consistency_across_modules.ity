@@ -1,0 +1,11 @@
+#EXPECT
+#Warning: 25
+#100
+#END
+
+const INT x = 100;
+var REF ref = @x;
+
+import ref_consistency_across_modules_MOD as M;
+
+M.test:ref;
