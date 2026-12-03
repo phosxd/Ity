@@ -86,30 +86,6 @@ std::ostream& operator<<(std::ostream& os, const InstToken& s) {
 
 
 
-// String hash stuff.
-// ------------------
-
-
-// const std::hash<std::string> string_hasher;
-std::vector<std::string> string_hasher_id_map = {""}; // Index 0 is reserved empty.
-const var_key_t string_hasher(const std::string& str) {
-	const var_key_t len = (var_key_t)string_hasher_id_map.size();
-	var_key_t i = 1; while (i < len) {
-		if (str == string_hasher_id_map[i]) return i;
-		i++;
-	}
-
-	string_hasher_id_map.push_back(str);
-	return i;
-}
-
-
-// Get the string linked to the given `key`. Make sure the key is from a valid source.
-const std::string get_var_key_string(const var_key_t key) {
-	return string_hasher_id_map[key];
-}
-
-
 struct HASHED_NAMES_struct {
 	const var_key_t __S    = string_hasher("__S");  // Method parent pointer.
 	const var_key_t __AG   = string_hasher("__AG"); // Function arguments.
@@ -195,7 +171,6 @@ VariantData get_literal_from_str(const VariantType& type, const std::string& str
 	switch (type) {
 		case VT_TREF: {
 			return TREF_t{
-				.str = str_val,
 				.key = string_hasher(str_val),
 			};
 		}

@@ -64,6 +64,22 @@ struct CompositeItem;
 struct OpDef;
 
 using var_key_t = uint32_t;
+
+
+std::vector<std::string> string_hasher_id_map = {""}; // Index 0 is reserved empty.
+const var_key_t string_hasher(const std::string& str) {
+	const var_key_t len = (var_key_t)string_hasher_id_map.size();
+	var_key_t i = 1; while (i < len) {
+		if (str == string_hasher_id_map[i]) return i;
+		i++;
+	}
+
+	string_hasher_id_map.push_back(str);
+	return i;
+}
+
+
+
 using NativeFunc_t = Variant(*)(ItyState& state, Ity::ARR_t& args);
 
 
@@ -86,9 +102,13 @@ struct FUNC_t {
 
 
 struct TREF_t {
-	std::string str;
 	var_key_t key = 0;
+
+	const std::string* str() const {
+		return &string_hasher_id_map[key];
+	}
 };
+
 
 struct REF_t {
 	std::vector<std::string> parts;
@@ -271,7 +291,7 @@ struct Variant {
 	// Get string.
 	Ity::STR_t to_str() const {using namespace Ity;
 		switch (t) {
-			case VT_TREF: return "TREF:" + AnyCast(TREF_t,d).str;
+			case VT_TREF: return "TREF:" + *AnyCast(TREF_t,d).str();
 
 			case VT_NONE:  return "none";
 			case VT_PTR:   return "PTR";

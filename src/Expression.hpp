@@ -525,13 +525,13 @@ Variant* resolve_variant(ItyState& state, ExprState& expr_state, Variant& item) 
 	// If typed reference...
 	if (item.t == VT_TREF) {
 		const TREF_t& tref = AnyCast(TREF_t,item.d);
-		if (expr_state.record_path && expr_state.path.empty()) expr_state.path = tref.str;
+		if (expr_state.record_path && expr_state.path.empty()) expr_state.path = *tref.str();
 
 		// Get variable.
-		Variant* ptr = state.scope.get_data_globally(tref.str, nullptr, tref.key);
+		Variant* ptr = state.scope.get_data_globally(*tref.str(), nullptr, tref.key);
 		// Throw error if variable is undefined.
 		if (not ptr) {
-			emit_error(ERR_name_does_not_exist, {tref.str});
+			emit_error(ERR_name_does_not_exist, {*tref.str()});
 			return &item;
 		}
 
