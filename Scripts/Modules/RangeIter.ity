@@ -3,14 +3,6 @@
 #
 # Implements an efficient range iterator.
 #
-# How is this different from the built-in `range` method?
-#   `range` allocates a literal `ARR` containing a range of integers.
-#   This becomes problematic when creating a range of very large numbers.
-#
-#   RangeIter solves this by iterating on a bound function.
-#   This is slightly slower to iterate on, but it's more convenient than
-#   manually stepping inside the loop.
-#
 #
 # PART OF THE STANDARD SET OF ITY MODULES.
 

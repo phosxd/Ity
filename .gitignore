@@ -16,6 +16,3 @@
 test.ity
 
 src/Shell/.Main.cpp
-
-Scripts/Modules/BigInt.ity
-Scripts/Modules/Storage.ity
