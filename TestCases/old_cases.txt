@@ -211,93 +211,9 @@ print:( (get_f:[]):[] );
 
 "99"
 
-# 55
-
-"
-# Awkward instruction argument formatting.
-# ----------------------------------------
-
-merge   IO	;
-
-var a     = 1;
-var	b	=	2;
-
-var
-c
-=
-3;
-
-print:[a,b,c];
-"
-
-"123"
-
 # 56
-
-"
-# Reassign persistence
-# --------------------
-
-merge IO;
-
-var a = 1;
-var b = 0;
-b = a;
-
-var c = [1,2,3];
-var d = c;
-
-print:a;
-print:b;
-print:c;
-print:d;
-"
 
 "1
 1
 123
 123"
-
-# 60
-
-"
-# Pass var to function arg
-# ------------------------
-
-merge IO;
-
-var a = [1];
-print:a;
-print:a;
-
-var b = 2;
-print:b;
-print:b;
-"
-
-"1
-1
-2
-2"
-
-# 61
-
-"
-# Function definition scope correctness
-# -------------------------------------
-
-merge IO;
-
-func FUNC make_func;
-	const STR text = 'Hello!';
-	func NONE f; print:text; /;
-	f:[]; # Scope with 'text' is still alive, won't fail.
-	return f;
-/;
-
-const FUNC function = make_func:[];
-function:[]; # The definition scope no longer exists, falls back to the scope above, which does not hold 'text', so throws an error.
-"
-
-"Hello!
-Error: 27"

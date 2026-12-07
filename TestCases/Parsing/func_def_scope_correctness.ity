@@ -1,0 +1,15 @@
+#EXPECT
+#Hello!
+#Error: 27
+#END
+
+
+func FUNC make_func;
+const STR text = 'Hello!';
+func NONE f; print:text; /;
+f:[]; # Scope with 'text' is still alive, won't fail.
+return f;
+/;
+
+const FUNC function = make_func:[];
+function:[]; # The definition scope no longer exists, falls back to the scope above, which does not hold 'text', so throws an error.

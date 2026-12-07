@@ -1,0 +1,14 @@
+#EXPECT
+#1
+#1
+#2
+#2
+#END
+
+var a = [1];
+print:a;
+print:a; # Extra call to make sure the value is not consumed.
+
+var b = 2;
+print:b;
+print:b;
