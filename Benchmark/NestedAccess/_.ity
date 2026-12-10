@@ -1,0 +1,18 @@
+merge Time;
+
+const INT n = 1_000_000;
+const INT start = now.ms;
+
+const ARR data = [
+	{
+	'a', ['abc'],
+  }.
+];
+
+var ANY x;
+for i in n;
+	x = ( data:0:'a':0:(-1) );
+/;
+
+out:x;
+print:['\nDone in ', (now.ms-start / 1000.0), 's.'];

@@ -208,6 +208,7 @@ struct ItyState {
 	std::vector<InstToken*> scoped_tokens; // Tracker for tokens responsible for a scope.
 
 	ItyStateMiscRegisters reg;
+	Variant* type_methods = nullptr;
 
 	uint16_t execution_depth_max = 1500;
 	uint16_t execution_depth = 0;
@@ -299,6 +300,12 @@ struct ItyState {
 			}
 		}
 		return (result) ? result : default_value;
+	}
+
+
+	Variant* get_type_methods() {
+		if (not type_methods) type_methods = scope.get_scope_at_id(1)->get_data_globally("__tm__", nullptr, HASHED_NAMES.__tm__);
+		return type_methods;
 	}
 
 

@@ -33,7 +33,7 @@ void OP_Access_exec(ItyState& state, ExprState& expr_state, Variant*& first, Var
 	// Try to access type method.
 	if (o2->t == VT_STR) {
 		// Find & return method.
-		MAP_t& methods = AnyCast(MAP_t,state.scope.get_data_globally("__tm__", nullptr, HASHED_NAMES.__tm__)->d);
+		MAP_t& methods = AnyCast(MAP_t,state.get_type_methods()->d);
 		const STR_t& method_name = AnyCast(STR_t,second->d);
 		// Try pointer/reference type methods first.
 		if ((first->t == VT_PTR || first->t == VT_REF)

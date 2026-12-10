@@ -132,9 +132,9 @@ const std::string make_err_message(const ERR_CODE code, const std::vector<std::s
 		case ERR_unexpected:                        return "Unexpected (" + args[0] + "): " + args[1] + " Please report bug.";
 		#ifdef INCLUDE_SHELL
 		case ERR_expected_ity_extension:            return "Expected \".ity\" file.";
-		case ERR_unable_to_open_script:             return "Unable to open script at \"" + args[0] + "\".";
+		case ERR_unable_to_open_script:             return "Cannot open script at \"" + args[0] + "\".";
 		#endif
-		case ERR_unknown_module:                    return "Cannot find module \"" + args[0] + "\".";
+		case ERR_unknown_module:                    return "No module \"" + args[0] + "\".";
 		case ERR_unsafe:                            return "Unsafe action blocked (--safe).";
 
 		case ERR_max_composite_size:                return "Exceeded maximum instructions under a composite (65,535).";
@@ -170,16 +170,16 @@ const std::string make_err_message(const ERR_CODE code, const std::vector<std::s
 		case ERR_expected_boolean_expression:       return "Expected a boolean result in expression.";
 		case ERR_expected_string_expression:        return "Expected a string result in expression.";
 
-		case ERR_name_is_taken:                     return "Name \"" + args[0] + "\" already taken in this scope.";
+		case ERR_name_is_taken:                     return "Name \"" + args[0] + "\" taken in this scope.";
 		case ERR_name_is_shadowed:                  return "Shadowed name \"" + args[0] + "\"";
-		case ERR_name_must_not_contain_symbols:     return "Name must not contain symbols. Underscores are allowed.";
+		case ERR_name_must_not_contain_symbols:     return "Name must not contain special symbols.";
 		case ERR_name_does_not_exist:               return "Name \"" + args[0] + "\" does not exist.";
 		case ERR_cannot_initialize_value:           return "Cannot initialize value \"" + args[0] + "\": " + args[1] + ".";
 		case ERR_cannot_change_constant:            return "Cannot modify constant value.";
 		case ERR_constant_type_not_explicit:        return "Constant requires explicit type, not \"ANY\".";
 		case ERR_invalid_property_access:           return "Invalid access to value (" + args[0] + ") using value of type \"" + args[1] + "\".";
 		case ERR_index_out_of_range:                return "Index \"" + args[0] + "\" out of range.";
-		case ERR_no_property_with_name:             return "No property named \"" + args[0] + "\" in this object.";
+		case ERR_no_property_with_name:             return "Property \"" + args[0] + "\" not found.";
 		case ERR_1__:                               return "";
 		case ERR_invalid_func_arg_count:            return "Function expected " + args[0] + " arguments, not " + args[1] + ".";
 		case ERR_invalid_func_arg_type:             return "Function argument " + args[0] + " expected value of type \"" + args[1] + "\", not \"" + args[2] + "\"";

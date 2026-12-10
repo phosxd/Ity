@@ -130,7 +130,7 @@ static void INST_Var_exec(ItyState& state, InstToken& token) {
 	if (type == VT_INFERRED) type = var.t;
 	// Set value to sane default if not explicitly set.
 	else if (var.t == VT_NONE && var.t != type) {
-		var = {.t=type, .d=get_default_data(type)};
+		var = {.t=((type == VT_ANY) ? VT_NONE : type), .d=get_default_data(type)};
 	}
 
 	// Recast number type to desired variation.
