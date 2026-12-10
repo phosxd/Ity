@@ -32,32 +32,6 @@ var INT i = 0; while i < 5;
 
 
 "
-# Loop continue / break
-# ---------------------
-
-merge IO;
-
-
-var INT i = 0; while true; i+=1;
-	print:i;
-	if i == 5; break; /;
-
-	continue;
-	throw 'This should be skipped';
-/;
-
-print:'Done';
-"
-
-"1
-2
-3
-4
-5
-Done"
-
-
-"
 # Complex data addition
 # ---------------------
 
@@ -76,24 +50,6 @@ print:map;
 {\"b\": 2, \"a\": 1}"
 
 # 32
-
-"
-# Array/Map item erase
-# --------------------
-
-merge IO;
-
-var ARR arr = [1,2,3];
-arr.erase:0;
-print:[arr];
-
-var MAP map = {'a',1, 'b',2};
-map.erase:'a';
-print:map;
-"
-
-"[2, 3]
-{\"b\": 2}"
 
 "
 merge IO;
@@ -192,28 +148,3 @@ print:(
 "true
 Passed
 Error: 41"
-
-# 49
-
-"
-# Copying functions & function integrity
-# --------------------------------------
-
-merge IO;
-
-func FUNC get_f;
-	func INT f; return 99; /;
-	return f;
-/;
-
-print:( (get_f:[]):[] );
-"
-
-"99"
-
-# 56
-
-"1
-1
-123
-123"

@@ -1,0 +1,11 @@
+#EXPECT
+#99
+#END
+
+
+func FUNC get_f;
+	func INT f; return 99; /;
+	return f;
+/;
+
+print:( (get_f:[]):[] );

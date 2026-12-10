@@ -1,0 +1,68 @@
+#EXPECT
+#addition
+#01
+#0101
+#access
+#0
+#4
+#method length
+#5
+#method append
+#012345
+#method erase
+#01245
+#END
+
+# Declaration / Reassign
+# -----------------------
+
+const ARR constarr = [0,1,2,3,4];
+
+var ARR arr = [0]; # Declare.
+arr = [1,2]; # Reassign.
+
+var inferred = [0]; # Inferred array.
+inferred = [1]; # Reassign inferred variable.
+
+arr = constarr;
+
+
+# Addition
+# --------
+
+print:'addition';
+
+arr = [0];
+arr += [1];
+print:arr; # 01
+
+# Multiply
+arr *= 2;
+print:arr; # 0101
+
+
+# Access
+# ------
+
+print:'access';
+
+arr = [0,1,2,3,4];
+
+print:(arr:0); # 0
+print:(arr: -1); # 4
+
+
+# Methods
+# -------
+
+arr = [0,1,2,3,4];
+print:'method length';
+print:(arr.length:()); # 5
+
+print:'method append';
+arr.append:5;
+print:arr; # 012345
+
+print:'method erase';
+arr.erase:3;
+print:arr; # 01245
